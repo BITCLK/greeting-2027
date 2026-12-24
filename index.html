@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TEAM X • 2027 — تهنئة العام الجديد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-0: #060913;
+      --bg-1: #0c1222;
+      --surface: rgba(16, 24, 44, 0.72);
+      --surface-strong: rgba(21, 31, 56, 0.92);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-glow: rgba(245, 196, 81, 0.45);
+      --text: #f8fafc;
+      --muted: #9fb0cc;
+      --gold: #f5c451;
+      --gold-soft: rgba(245, 196, 81, 0.14);
+      --cyan: #22d3ee;
+      --violet: #a78bfa;
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      background: var(--bg-0);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* Ambient aurora & starfield */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(900px 520px at 15% -5%, rgba(34, 211, 238, 0.16), transparent 60%),
+        radial-gradient(850px 540px at 88% 0%, rgba(167, 139, 250, 0.18), transparent 62%),
+        radial-gradient(700px 480px at 50% 100%, rgba(245, 196, 81, 0.10), transparent 65%),
+        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 100%);
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.55;
+      background-image:
+        radial-gradient(1.5px 1.5px at 12% 18%, #fff 60%, transparent 100%),
+        radial-gradient(1px 1px at 28% 72%, #e2e8f0 60%, transparent 100%),
+        radial-gradient(1.8px 1.8px at 64% 14%, var(--gold) 60%, transparent 100%),
+        radial-gradient(1.2px 1.2px at 82% 58%, #fff 60%, transparent 100%),
+        radial-gradient(1px 1px at 45% 88%, #bae6fd 60%, transparent 100%),
+        radial-gradient(1.4px 1.4px at 91% 29%, #ddd6fe 60%, transparent 100%);
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 22px 16px 72px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      border-radius: 28px;
+      padding: 32px 22px 28px;
+      background: linear-gradient(145deg, rgba(18, 28, 52, 0.88), rgba(10, 15, 30, 0.92));
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 10%; right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--cyan), var(--violet), transparent);
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 196, 81, 0.35);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.3px;
+    }
+
+    .year-chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      color: #a5f3fc;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .hero-title {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 5vw, 46px);
+      font-weight: 900;
+      line-height: 1.18;
+      background: linear-gradient(135deg, #ffffff 15%, var(--gold) 65%, #bae6fd 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      margin: 0 0 22px;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .toolbar { grid-template-columns: 1fr; }
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 44px 13px 42px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(6, 10, 20, 0.72);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 196, 81, 0.16);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 15px;
+      color: var(--muted);
+      font-size: 16px;
+      pointer-events: none;
+    }
+
+    .clear-btn {
+      position: absolute;
+      left: 10px;
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: none;
+      place-items: center;
+      font-size: 13px;
+    }
+
+    .clear-btn.visible { display: grid; }
+
+    .audio-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(245, 196, 81, 0.35);
+      background: linear-gradient(135deg, rgba(245, 196, 81, 0.18), rgba(167, 139, 250, 0.16));
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s, border-color 0.18s;
+      white-space: nowrap;
+    }
+
+    .audio-pill:hover { transform: translateY(-1px); border-color: var(--gold); }
+    .audio-pill.playing {
+      background: linear-gradient(135deg, var(--gold), #fb923c);
+      color: #090d16;
+      border-color: transparent;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .chip:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.28); }
+    .chip.active {
+      background: var(--text);
+      color: #070b14;
+      border-color: var(--text);
+    }
+
+    /* Stats bar */
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 6px 16px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .meta-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12px;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      position: relative;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-glow);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .card.has-sticker {
+      border-color: rgba(245, 196, 81, 0.32);
+      background: linear-gradient(180deg, rgba(245, 196, 81, 0.07) 0%, var(--surface) 45%);
+    }
+
+    .sticker-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(245, 196, 81, 0.16);
+      color: var(--gold);
+      border: 1px solid rgba(245, 196, 81, 0.35);
+    }
+
+    .avatar-ring {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--gold), var(--cyan), var(--violet));
+      display: grid;
+      place-items: center;
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--bg-1);
+      display: block;
+    }
+
+    .avatar-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      font-weight: 900;
+      background: linear-gradient(145deg, #16223d, #0d1426);
+      color: var(--gold);
+    }
+
+    .card-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .card-role {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      width: 100%;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 52px 20px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      color: var(--muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(3, 6, 14, 0.78);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      border-radius: 28px;
+      background: linear-gradient(160deg, #162038, #0b1020);
+      border: 1px solid rgba(245, 196, 81, 0.42);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+      padding: 26px 22px 22px;
+      text-align: center;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .modal-avatar-ring {
+      width: 144px;
+      height: 144px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--gold), var(--cyan), var(--violet));
+    }
+
+    .modal-title {
+      margin: 0 0 6px;
+      font-size: 21px;
+      font-weight: 900;
+    }
+
+    .modal-role {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .modal-wish {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(245, 196, 81, 0.10);
+      border: 1px solid rgba(245, 196, 81, 0.25);
+      color: #fef3c7;
+      font-size: 14px;
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn-gold {
+      border: none;
+      border-radius: 14px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--gold), #fbbf24);
+      color: #090d16;
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fde68a;
+      border: 1px solid rgba(245, 196, 81, 0.45);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer"></div>
+  <div class="stars"></div>
+
+  <div class="app">
+    <section class="hero">
+      <div class="hero-top">
+        <span class="brand-pill">✦ TEAM X • هندسة الحاسبات</span>
+        <span class="year-chip">إصدار 2027</span>
+      </div>
+
+      <h1 class="hero-title">عام جديد سعيد 2027</h1>
+      <p class="hero-sub">
+        بطاقات تهنئة تفاعلية لطلبة قسم هندسة الحاسبات والهيئة التدريسية مع الملصقات المخصصة. اضغط على أي بطاقة لفتحها أو نسخ التهنئة.
+      </p>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input id="searchInput" class="search-input" type="search" placeholder="ابحث بالاسم أو المجموعة أو المادة..." autocomplete="off" />
+          <button id="clearBtn" class="clear-btn" type="button" title="مسح البحث">✕</button>
+        </div>
+
+        <button id="audioBtn" class="audio-pill" type="button">
+          <span id="audioIcon">▶</span>
+          <span id="audioText">تشغيل موسيقى التهنئة</span>
+        </button>
+      </div>
+
+      <div class="filters" role="tablist" aria-label="تصفية البطاقات">
+        <button class="chip active" data-filter="all" type="button">الكل</button>
+        <button class="chip" data-filter="students" type="button">الطلبة</button>
+        <button class="chip" data-filter="faculty" type="button">الهيئة التدريسية</button>
+        <button class="chip" data-filter="stickers" type="button">أصحاب الملصقات</button>
+      </div>
+    </section>
+
+    <div class="meta-bar">
+      <div id="countText">جاري تحميل البطاقات...</div>
+      <div class="meta-pills">
+        <span class="meta-tag" id="studentsTag">الطلبة: 0</span>
+        <span class="meta-tag" id="facultyTag">التدريسيون: 0</span>
+        <span class="meta-tag" id="stickersTag">الملصقات: 0</span>
+      </div>
+    </div>
+
+    <main id="cardsGrid" class="grid"></main>
+  </div>
+
+  <!-- Greeting Modal -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button id="modalClose" class="modal-close" type="button" aria-label="إغلاق">✕</button>
+      <div class="modal-avatar-ring">
+        <div id="modalAvatarBox" class="avatar"></div>
+      </div>
+      <h2 id="modalTitle" class="modal-title"></h2>
+      <p id="modalRole" class="modal-role"></p>
+      <div id="modalWish" class="modal-wish"></div>
+      <div class="modal-actions">
+        <button id="copyWishBtn" class="btn-gold" type="button">نسخ التهنئة</button>
+        <button id="closeModalBtn" class="btn-ghost" type="button">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">تم نسخ التهنئة</div>
+
+  <audio id="bgAudio" preload="none" loop>
+    <source src="./song.mp3?v=2027-ui2" type="audio/mpeg" />
+  </audio>
+
+  <script src="./students-data.js?v=2027-ui2"></script>
+  <script src="./faculty-data.js?v=2027-ui2"></script>
+  <script src="./custom-stickers.js?v=2027-ui2"></script>
+  <script>
+    (function () {
+      const students = Array.isArray(window.STUDENTS_DATA) ? window.STUDENTS_DATA : [];
+      const faculty = Array.isArray(window.FACULTY_DATA) ? window.FACULTY_DATA : [];
+      const customStickers = Array.isArray(window.CUSTOM_STICKERS) ? window.CUSTOM_STICKERS : [];
+
+      const normalize = (str) =>
+        String(str || "")
+          .toLowerCase()
+          .replace(/[إأآا]/g, "ا")
+          .replace(/ى/g, "ي")
+          .replace(/ة/g, "ه")
+          .replace(/\s+/g, " ")
+          .trim();
+
+      const escapeHtml = (str) =>
+        String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+
+      const stickerMap = new Map();
+      for (const item of customStickers) {
+        if (item && typeof item.name === "string" && item.name.trim()) {
+          stickerMap.set(normalize(item.name), item.image || null);
+        }
+      }
+
+      const records = [];
+      const seen = new Set();
+
+      const addRecord = (person, defaultGroup) => {
+        if (!person || typeof person.name !== "string" || !person.name.trim()) return;
+        const cleanName = person.name.trim();
+        const group = person.group || defaultGroup;
+        const key = `${group}|${normalize(cleanName)}|${normalize(person.role || "")}`;
+        if (seen.has(key)) return;
+        seen.add(key);
+
+        const customImg = stickerMap.get(normalize(cleanName));
+        const rawImage = customImg || person.image || null;
+        const image = rawImage ? `${rawImage}${rawImage.includes("?") ? "&" : "?"}v=2027-ui2` : null;
+
+        records.push({
+          name: cleanName,
+          role: person.role || (group === "faculty" ? "هيئة تدريسية" : "طالب"),
+          group,
+          image
+        });
+      };
+
+      faculty.forEach((p) => addRecord(p, "faculty"));
+      students.forEach((p) => addRecord(p, "students"));
+      customStickers.forEach((p) => {
+        const exists = records.some((r) => normalize(r.name) === normalize(p.name));
+        if (!exists) addRecord(p, p.group || "students");
+      });
+
+      const getInitials = (name) => {
+        const parts = String(name || "").trim().split(/\s+/);
+        return (parts[0]?.[0] || "✦") + (parts[1]?.[0] || "");
+      };
+
+      // Counts
+      const studentCount = records.filter((r) => r.group === "students").length;
+      const facultyCount = records.filter((r) => r.group === "faculty").length;
+      const stickerCount = records.filter((r) => Boolean(r.image)).length;
+      document.getElementById("studentsTag").textContent = `الطلبة: ${studentCount}`;
+      document.getElementById("facultyTag").textContent = `التدريسيون: ${facultyCount}`;
+      document.getElementById("stickersTag").textContent = `الملصقات: ${stickerCount}`;
+
+      const grid = document.getElementById("cardsGrid");
+      const searchInput = document.getElementById("searchInput");
+      const clearBtn = document.getElementById("clearBtn");
+      const countText = document.getElementById("countText");
+      const chips = Array.from(document.querySelectorAll(".chip"));
+
+      let activeFilter = "all";
+      let currentModalItem = null;
+
+      const render = () => {
+        const q = normalize(searchInput.value);
+        clearBtn.classList.toggle("visible", Boolean(q));
+
+        const filtered = records.filter((item) => {
+          if (activeFilter === "students" && item.group !== "students") return false;
+          if (activeFilter === "faculty" && item.group !== "faculty") return false;
+          if (activeFilter === "stickers" && !item.image) return false;
+          if (!q) return true;
+          return normalize(item.name).includes(q) || normalize(item.role).includes(q);
+        });
+
+        countText.textContent = `عرض ${filtered.length} من أصل ${records.length} بطاقة`;
+
+        if (!filtered.length) {
+          grid.innerHTML = '<div class="empty">لا توجد نتائج مطابقة لبحثك. جرّب اسماً آخر أو غيّر الفلتر.</div>';
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+
+        filtered.forEach((item, idx) => {
+          const card = document.createElement("article");
+          card.className = `card${item.image ? " has-sticker" : ""}`;
+          card.tabIndex = 0;
+          card.setAttribute("role", "button");
+          card.setAttribute("aria-label", `فتح بطاقة ${item.name}`);
+
+          if (item.image) {
+            const badge = document.createElement("span");
+            badge.className = "sticker-badge";
+            badge.textContent = "ملصق خاص";
+            card.appendChild(badge);
+          }
+
+          const ring = document.createElement("div");
+          ring.className = "avatar-ring";
+
+          const fallback = document.createElement("div");
+          fallback.className = "avatar-fallback";
+          fallback.textContent = getInitials(item.name);
+
+          if (item.image) {
+            const img = document.createElement("img");
+            img.className = "avatar";
+            img.src = item.image;
+            img.alt = item.name;
+            img.loading = "lazy";
+            img.addEventListener("error", () => {
+              img.replaceWith(fallback);
+            }, { once: true });
+            ring.appendChild(img);
+          } else {
+            ring.appendChild(fallback);
+          }
+
+          const nameEl = document.createElement("div");
+          nameEl.className = "card-name";
+          nameEl.textContent = item.name;
+
+          const roleEl = document.createElement("div");
+          roleEl.className = "card-role";
+          roleEl.textContent = item.role;
+
+          const footer = document.createElement("div");
+          footer.className = "card-footer";
+          footer.textContent = "فتح بطاقة 2027 ✦";
+
+          card.append(ring, nameEl, roleEl, footer);
+          card.addEventListener("click", () => openModal(item));
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openModal(item);
+            }
+          });
+
+          frag.appendChild(card);
+        });
+
+        grid.replaceChildren(frag);
+      };
+
+      // Modal
+      const backdrop = document.getElementById("modalBackdrop");
+      const modalAvatarBox = document.getElementById("modalAvatarBox");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalRole = document.getElementById("modalRole");
+      const modalWish = document.getElementById("modalWish");
+      const toast = document.getElementById("toast");
+
+      const showToast = (msg) => {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2000);
+      };
+
+      const openModal = (item) => {
+        currentModalItem = item;
+        modalTitle.textContent = item.name;
+        modalRole.textContent = item.role;
+        modalWish.textContent = `كل عام وأنتم بخير يا ${item.name}، نتمنى لك عاماً دراسياً مليئاً بالنجاح والتفوق في 2027 • TEAM X`;
+
+        modalAvatarBox.innerHTML = "";
+        const fallback = document.createElement("div");
+        fallback.className = "avatar-fallback";
+        fallback.textContent = getInitials(item.name);
+
+        if (item.image) {
+          const img = document.createElement("img");
+          img.className = "avatar";
+          img.src = item.image;
+          img.alt = item.name;
+          img.addEventListener("error", () => modalAvatarBox.replaceChildren(fallback), { once: true });
+          modalAvatarBox.appendChild(img);
+        } else {
+          modalAvatarBox.appendChild(fallback);
+        }
+
+        backdrop.classList.add("open");
+      };
+
+      const closeModal = () => backdrop.classList.remove("open");
+
+      document.getElementById("modalClose").addEventListener("click", closeModal);
+      document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) closeModal();
+      });
+
+      document.getElementById("copyWishBtn").addEventListener("click", async () => {
+        if (!currentModalItem) return;
+        const text = modalWish.textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("تم نسخ التهنئة");
+        } catch {
+          showToast("تعذر النسخ التلقائي");
+        }
+      });
+
+      chips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          chips.forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          activeFilter = chip.dataset.filter;
+          render();
+        });
+      });
+
+      searchInput.addEventListener("input", render);
+      clearBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        render();
+        searchInput.focus();
+      });
+
+      // Audio
+      const audio = document.getElementById("bgAudio");
+      const audioBtn = document.getElementById("audioBtn");
+      const audioIcon = document.getElementById("audioIcon");
+      const audioText = document.getElementById("audioText");
+
+      audioBtn.addEventListener("click", async () => {
+        try {
+          if (audio.paused) {
+            await audio.play();
+            audioBtn.classList.add("playing");
+            audioIcon.textContent = "❚❚";
+            audioText.textContent = "إيقاف الموسيقى";
+          } else {
+            audio.pause();
+            audioBtn.classList.remove("playing");
+            audioIcon.textContent = "▶";
+            audioText.textContent = "تشغيل موسيقى التهنئة";
+          }
+        } catch {
+          showToast("ارفع song.mp3 لتفعيل الصوت");
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
