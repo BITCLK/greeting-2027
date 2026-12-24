@@ -1,47 +1,50 @@
-// كائن CUSTOM_STICKERS المحدّث ليطابق أسماء الملفات الموجودة في مجلد stickers/
-const CUSTOM_STICKERS = {
-  "احمد راضي ياسين عزوز": {
-    type: "image",
-    sticker: "./stickers/1794058975837.jpg",
-    objectPosition: "56% 44%"
+window.CUSTOM_STICKERS = [
+  {
+    "name": "احمد راضي ياسين عزوز",
+    "role": "طالب",
+    "group": "students",
+    "image": "./stickers/1794058975837.jpg"
   },
-  "زهراء جاسم شامي عمير": {
-    type: "image",
-    sticker: "./stickers/IMG_20261224_184306_621.jpg",
-    objectPosition: "68% 28%"
+  {
+    "name": "سيف احمد حسين سلمان",
+    "role": "طالب",
+    "group": "students",
+    "image": "./stickers/IMG_20261224_173638_679.jpg"
   },
-  "سيف احمد حسین سلمان": {
-    type: "image",
-    sticker: "./stickers/IMG_20261224_173638_679.jpg",
-    objectPosition: "50% 42%"
+  {
+    "name": "محمد خليل جميل رشيد",
+    "role": "طالب",
+    "group": "students",
+    "image": "./stickers/IMG_20261224_174253_423.jpg"
   },
-  "محمد خليل جميل رشيد": {
-    type: "image",
-    sticker: "./stickers/IMG_20261224_174253_423.jpg",
-    objectPosition: "50% 30%"
+  {
+    "name": "ايناس فاضل ربح شدهان",
+    "role": "طالبة — المسائي",
+    "group": "students",
+    "image": "./stickers/IMG_20261224_181446_846.jpg"
   },
-  "ایناس فاضل ربح شدهان": {
-    type: "image",
-    sticker: "./stickers/IMG_20261224_181446_846.jpg",
-    objectPosition: "62% 32%"
+  {
+    "name": "زهراء جاسم شامي عمير",
+    "role": "طالبة — الصباحي - مجموعة A (مستضاف من المسائي)",
+    "group": "students",
+    "image": "./stickers/IMG_20261224_184306_621.jpg"
   },
-  "نور الهدى حسين هادي كاظم": {
-    type: "image",
-    sticker: "./stickers/nour-alhuda.jpg",
-    objectPosition: "58% 28%"
+  {
+    "name": "نور الهدى حسين هادي كاظم",
+    "role": "طالبة — الصباحي (مستضاف من المسائي)",
+    "group": "students",
+    "image": "./stickers/nour-alhuda.jpg"
+  },
+  {
+    "name": "د. رباب",
+    "role": "هيئة تدريسية — الهندسة المعمارية",
+    "group": "faculty",
+    "image": "./stickers/1798125712257_2.png"
+  },
+  {
+    "name": "م.م نور الهدى",
+    "role": "هيئة تدريسية — المنطق الرقمي / Logic Design",
+    "group": "faculty",
+    "image": "./stickers/1798125949960.png"
   }
-};
-
-// ستيكرات الهيئة التدريسية (جاهزة داخل مجلد stickers/)
-const FACULTY_STICKERS = {
-  "د. رباب": {
-    type: "image",
-    sticker: "./stickers/1798125712257.png",
-    objectPosition: "50% 50%"
-  },
-  "م.م نور الهدى": {
-    type: "image",
-    sticker: "./stickers/1798125949960.png",
-    objectPosition: "50% 50%"
-  }
-};
+];
